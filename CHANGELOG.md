@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - None
 
-## [3.1.0] 2026-11-30
+## [3.1.1] - 2026-11-30
 
 The plugin now exclusively uses the ContentScript implementation and no longer includes the Editor API or format migration compatibility layer.
 
