@@ -130,8 +130,8 @@ joplin.plugins.register({
     await joplin.commands.register({
       name: COMMANDS.TOGGLELOCK,
       enabledCondition: "oneNoteSelected",
-      label: "Lock/Unlock Note",
-      execute: toggleLock,
+      label: "Encrypt/Decrypt Note",
+      execute: toggleEncryption,
       iconName: "fas fa-key",
     });
 
@@ -209,12 +209,7 @@ async function updateSettings() {
  * @returns Validatation status and Decrypted content if successful.
  */
 export async function handlePasswdSubmit(passwd: string) {
-  // TODO: Also update this to workspace.selectedNote()
-  const [noteId] = await joplin.workspace.selectedNoteIds();
-  const note = await joplin.data.get(["notes", noteId], {
-    fields: ["*"],
-  });
-
+  const note = await joplin.workspace.selectedNote();
   const parsed = await validateFormat(note.body);
 
   if (!parsed) {
@@ -251,15 +246,13 @@ export async function handlePasswdSubmit(passwd: string) {
 /**
  * Function to toggle note lock.
  */
-async function toggleLock() {
+async function toggleEncryption() {
   logger.debug("ToggleLock invoked");
 
   // TODO: Fix the workspace.SelectedNote() in joplin and use it.
   // Two calls to the DB can be reduced to one call.
-  const [noteId] = await joplin.workspace.selectedNoteIds();
-  const note = await joplin.data.get(["notes", noteId], {
-    fields: ["id", "body"],
-  });
+
+  const note = await joplin.workspace.selectedNote();
   logger.debug("noteID:", note.id);
 
   const isLocked = await isNoteLocked(note.body);
@@ -280,10 +273,7 @@ export async function encryptNote(note: any) {
   logger.debug("EncryptNote invoked");
 
   if (!note) {
-    const [noteId] = await joplin.workspace.selectedNoteIds();
-    note = await joplin.data.get(["notes", noteId], {
-      fields: ["id", "body"],
-    });
+    note = await joplin.workspace.selectedNote();
   }
 
   const isLocked = await isNoteLocked(note.body);
@@ -320,10 +310,7 @@ export async function decryptNote(note: any) {
   logger.debug("DecryptNote invoked");
 
   if (!note) {
-    const [noteId] = await joplin.workspace.selectedNoteIds();
-    note = await joplin.data.get(["notes", noteId], {
-      fields: ["id", "body"],
-    });
+    note = await joplin.workspace.selectedNote();
   }
   const isLocked = await isNoteLocked(note.body);
 

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- None
+
+## [3.1.0] 2026-11-30
+
 The plugin now exclusively uses the ContentScript implementation and no longer includes the Editor API or format migration compatibility layer.
 
 ### Added
@@ -15,6 +19,10 @@ The plugin now exclusively uses the ContentScript implementation and no longer i
 
 - Editor API implementation.
 - Format migration compatibility layer for the legacy JSON format.
+
+## Fixed
+
+- Fixes the note fetch failure after the joplin 3.7.24 update.
 
 ## [2.2.6] - 2026-03-11
 
