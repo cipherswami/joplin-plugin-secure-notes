@@ -298,6 +298,8 @@ export async function encryptNote(note: any) {
     body: await generateEncryptedNote(aesOptions, encryptedData),
   });
 
+  await joplin.data.delete(["notes", note.id, "revisions"], null);
+
   await showToast("Note encrypted successfully", ToastType.Success);
   logger.info("Encryption complete");
 }

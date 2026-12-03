@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-- None
+### Fixed
+
+- Deletes the unencrypted revision of the encrypting the note.
 
 ## [3.1.1] - 2026-11-30
 
